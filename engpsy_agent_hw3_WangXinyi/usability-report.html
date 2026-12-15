@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>心工匠 AI · 试用汇总</title>
+<style>*{box-sizing:border-box}body{background:#f3f5fc;margin:0;font:16px/1.8 system-ui,"PingFang SC",sans-serif;color:#202940}main{max-width:940px;padding:24px 16px 90px;margin:auto}h1,h2,h3,p{margin:.42em 0}h1{line-height:1.35;font-size:32px}h2{font-size:23px;margin:24px 0 12px}h3{font-size:19px}header,article,footer{padding:19px 25px;border:1px solid #e0e2f2;background:white;margin:12px 0;border-radius:16px}header{background:linear-gradient(110deg,#171d41,#423571);color:white;border:none;padding:28px}header small{color:#e6c9ff;letter-spacing:.09em}header p{color:#efedff}b{color:#574291}span{font:600 14px/1.7 system-ui;color:#6754a4;letter-spacing:.05em;margin-right:14px}.red span,.red summary{color:#93461e}section{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,a{background:#efeafa;color:#47307f;font:inherit;text-decoration:none;border-radius:9px;padding:5px 11px;border:0;cursor:pointer}a{background:none;padding:0;text-decoration:underline;text-underline-offset:4px}summary{color:#5c4796;cursor:pointer;margin:7px 0}.judge{padding:9px 14px;border-left:3px solid #8d76d6;background:#f4f2fc}.cite,footer{font-size:14px;color:#46546a}footer p{margin:11px 0}nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}button:hover{background:#e4dcfb}button:focus-visible{outline:2px solid teal}details p{white-space:pre-wrap}article>p{font-size:17px;font-weight:500}@media(max-width:580px){header,article{padding:15px}h1{font-size:26px}}@media print{@page{size:A4;margin:15mm}body{font-size:10pt;line-height:1.48;background:white}header,header p,header small{background:white;color:black}main{padding:0}article{break-inside:avoid;border-radius:0;padding:8px 12px}article>p{font-size:11pt}summary,nav,button{display:none}h2{break-after:avoid}h1{font-size:20pt}h3{font-size:12pt}footer,.cite{font-size:9.5pt}}
+input{font:inherit;max-width:100%;margin:12px 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d8dcee;text-align:left;padding:10px 4px;font-size:15px}table th{color:#463782}#scores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#scores div{border-radius:12px;background:#f1f0ff;padding:14px}#scores b{display:block;font-size:24px}#warn{color:#903019}details{padding:10px 0;border-bottom:1px solid #e2e2fa}details p{overflow-wrap:anywhere}.wide{overflow:auto}article>p{font-weight:400;font-size:16px;color:#36415c}#ready{font-weight:600}
+@media(max-width:620px){#scores{grid-template-columns:1fr}table{min-width:560px}}@media print{.controls{display:none}}
+</style><main><header><small>心工匠 AI　·　可用性研究</small><h1>同学试用汇总</h1><p>至少 5 位其他同学，每人完成 3 项任务、10 道 SUS 和 1 道信任评分。这个页面只在本地读文件，不会自动上传。</p></header>
+<article class="controls"><h3>怎样组织这次试用</h3><ol><li>给不同的同学分配 P01、P02 等不同编号，私下发同一份「同学试用版」网页。请他们下载文件后用电脑浏览器打开。试用时避免提示操作路径，发生求助照实记录。</li><li>每人交回一份匿名 JSON 文件。在下方一次选中所有人的记录。同编号不能重复计数。请自行确认编号对应不同参与者。</li><li>下载 CSV 和 README 草稿。结合操作节点核查任务是否完成，选出具体问题，说明自己决定改了什么，最后写入 README 第五节。识别身份的信息需先删去。</li></ol>
+<label for="pick"><b>选择本轮 JSON 文件，程序自检记录会自动排除</b></label><br><input id="pick" type="file" multiple accept=".json,application/json"><p id="warn" role="alert"></p>
+</article><article id="summary" hidden><div id="scores"></div><p id="ready"></p><div class="wide" id="stats"></div><p id="time"></p>
+<nav><button id="export">导出试用记录 CSV</button><button id="report">下载 README 第五节草稿</button><button onclick="print()">打印</button></nav>
+<h2>逐人核查</h2><div id="per"></div></article>
+<article><h3>三项任务与核查标准</h3><ol id="tasks"></ol>
+<p>时间从点击「开始计时」到「记录结果」，多次操作会累加。记录答案和填问卷不计时，切换浏览器标签页不暂停。统计分别呈现独立完成、求助后完成、未完成。完成用时中位数只纳入前两种自报完成者。</p>
+<details><summary>查看量表与计分规则</summary><ol id="items"></ol><p>SUS 按原题顺序作 1 至 5 分评价。奇数题减 1，偶数题用 5 减原分，十项相加乘 2.5，范围 0 至 100，不是百分比。另设 1 至 7 分信任题，单独统计。为便于课堂使用，SUS 采用自行翻译的中文表述，未独立检验译本的信效度。</p>
+<p>Brooke, J. (1996). SUS: A “quick and dirty” usability scale. In P. W. Jordan, B. Thomas, B. A. Weerdmeester, &amp; I. L. McClelland (Eds.), <i>Usability evaluation in industry</i> (pp. 189–194). Taylor &amp; Francis. <a href="https://digital.ahrq.gov/sites/default/files/docs/survey/systemusabilityscale%2528sus%2529_comp%255B1%255D.pdf">原量表与计分</a></p></details></article></main>
+<script>// Anonymous study flow, independent from server-side model evaluation.
+const US={
+ tag:'heartcraft-s1',
+ tasks:[
+  '请找到第九周工作记忆的教材原句。记下书名和正文页码。',
+  '请做完第六周的视觉搜索练习。用你自己的结果比较两种搜索，并说出一项不能据此推断的结论。',
+  '从考前复习进入第十周。完成一道题，查看解析后，从解析回到本周讲解。记下对应的 PPT 周次或页码。'
+ ],
+ prompts:['写下书名和书内页码。','你的两种搜索表现怎样？有什么限制？','你在解析或课堂中看到的 PPT 出处是什么？'],
+ sus:['我愿意经常使用这个系统。','我觉得这个系统有些地方过于复杂。','我觉得这个系统容易使用。','我觉得需要技术人员帮助才能使用这个系统。','我觉得系统里的各项功能配合得很好。','我觉得系统里有太多不一致的地方。','我觉得大多数人能很快学会使用这个系统。','我觉得这个系统用起来很麻烦。','使用这个系统时，我很有信心。','开始使用这个系统前，我需要先学很多东西。'],
+ trust:'我愿意参考这位学习伙伴的回答来复习工程心理学。',
+ states:['独立完成','求助后完成','未完成'],
+ score(a){if(a.length!==10||!a.every(x=>Number.isInteger(x)&&x>=1&&x<=5))throw Error('请完成全部十道 SUS 题。');return a.reduce((s,x,i)=>s+(i%2?5-x:x-1),0)*2.5},
+ save(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+};
+
+const get=id=>document.getElementById(id),add=(p,t,x)=>{let e=document.createElement(t);e.textContent=x??'';p.append(e);return e};
+const goals=['能说出《工程心理学与人的作业》和正文第 138 页。','做满 16 轮，引用自己的结果说明两种条件的表现，承认练习轮次有限。','提交第十周的一道复习题，看过解析并从解析回到本周，能提供对应出处。'];
+US.tasks.forEach((x,i)=>add(get('tasks'),'li',x+'　核查时看是否'+goals[i]));
+US.sus.forEach(x=>add(get('items'),'li',x));add(get('items').parentNode,'p','独立信任题　'+US.trust);
+const good=(c,m)=>{if(!c)throw Error(m)},short=x=>typeof x==='string'&&x.length<=1000;
+const labels=['教材定位','视觉搜索','复习与回查'];
+const avg=a=>(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2);
+const median=a=>{if(!a.length)return '—';a.sort((x,y)=>x-y);return ((a[(a.length-1)>>1]+a[a.length>>1])/2).toFixed(1)};
+const matched=(r,i)=>[['查看工作记忆','展开第九周出处'],['完成视觉搜索'],['查看第十周解析','从解析返回第十周']][i].every(key=>r.events.some(e=>e.key===key))&&(i!==1||!!r.results);
+let token=0;
+get('pick').onchange=async()=>{
+ let skipped=0;let id=++token;get('summary').hidden=true;get('warn').textContent='';
+ const data=[],ids=new Set();
+ try{
+  for(let f of Array.from(get('pick').files)){
+   good(f.size<200000,'文件过大，请选用试用版直接导出的 JSON。');
+   let a=JSON.parse(await f.text());if(a.synthetic||a.real_participant===false||a.eligible_for_course_usability===false||/^SIM-/.test(a.id||'')){skipped++;continue} good(a.version===US.tag&&/^P(0[1-9]|[1-9][0-9])$/.test(a.id),'文件版本或编号不正确。');
+   good(!ids.has(a.id),a.id+' 编号重复。请核实原始记录，同一位参与者只计一次。');ids.add(a.id);
+   good(Array.isArray(a.rows)&&a.rows.length===3&&a.rows.every(r=>US.states.includes(r.status)&&Number.isFinite(r.seconds)&&r.seconds>=0&&short(r.answer)&&short(r.issue)&&short(r.results)&&Array.isArray(r.events)&&r.events.every(e=>short(e.key)&&Number.isFinite(e.sec)&&e.sec>=0)&& (r.status===US.states[2]||r.answer.trim())),'任务记录不完整。');
+   good(short(a.comment)&&Number.isInteger(a.trust)&&a.trust>=1&&a.trust<=7&&Array.isArray(a.sus)&&US.score(a.sus)===a.total,'问卷或总分异常，请检查原始文件。');data.push(a)
+  }
+  if(id!==token)return;
+  const versions=new Set(data.map(a=>a.interfaceRevision||'study-1'));
+  get('warn').textContent=(skipped?'已排除 '+skipped+' 份程序自检记录。':'')+(versions.size>1?'含多个试用版本，请分版本导入后比较。':'');
+  if(!data.length||versions.size>1)return;
+  data.sort((a,b)=>a.id.localeCompare(b.id));render(data)
+ }catch(e){get('warn').textContent='未汇总。'+(e instanceof SyntaxError?'请选用网页导出的有效 JSON。':e.message)}
+};
+function render(data){
+ const n=data.length,sum=avg(data.map(a=>a.total)),trust=avg(data.map(a=>a.trust)),complete=data.filter(a=>a.rows.every(r=>r.status!==US.states[2])).length;
+ const missing=data.flatMap(a=>a.rows.flatMap((r,i)=>r.status!==US.states[2]&&!matched(r,i)?[a.id+' 的任务 '+(i+1)]:[]));
+ for(const id of ['scores','stats','per'])get(id).replaceChildren();
+ for(let [x,y] of [['已导入的不同编号',n],['平均 SUS 分数',sum],['平均信任评分（7 分制）',trust]])add(add(get('scores'),'div',x),'b',y);
+ get('ready').textContent='自报三项均完成（含求助）共 '+complete+' 人。'+(complete<5?'尚未达到五位均完成的要求，请保留失败记录并继续招募。':'请核对是否为至少五位不同的真实同学，并复核实际完成情况。')+(missing.length?' 缺少关键节点，请复核 '+missing.join('、')+'。':'');
+ const stats=labels.map((l,i)=>{let rs=data.map(a=>a.rows[i]);return [l,...US.states.map(x=>rs.filter(r=>r.status===x).length),median(rs.filter(r=>r.status!==US.states[2]).map(r=>r.seconds))]});
+ const head=['任务',...US.states,'完成用时中位数（秒）'],table=add(get('stats'),'table');
+ [head,...stats].forEach((arr,i)=>{let tr=add(table,'tr');arr.forEach(x=>add(tr,i?'td':'th',x))});
+ get('time').textContent='以上按自报统计。请结合任务回答复核，缺少节点不直接判定失败。';
+ const csv=[['编号',...labels.flatMap(l=>['情况','秒','回答','困难','节点','搜索结果'].map(k=>l+k)),...US.sus.map((_,i)=>'SUS'+(i+1)),'SUS总分','信任评分','改进建议']];
+ for(let a of data){
+  let d=add(get('per'),'details');add(d,'summary',a.id+'　'+(a.interfaceRevision||'study-1')+'　SUS '+a.total+'　信任 '+a.trust+'　'+a.rows.map(r=>r.status).join(' · '));let values=[a.id];
+  a.rows.forEach((r,i)=>{
+   let ev=r.events.map(e=>e.key+' '+e.sec+'秒').join('，');
+   add(d,'b',labels[i]+'　'+r.status+'　'+r.seconds+' 秒');add(d,'p','回答　'+(r.answer||'未填')+'\n困难　'+(r.issue||'未填')+'\n记录　'+(ev||'未记录关键节点')+(r.results?'\n'+r.results:''));
+   values.push(r.status,r.seconds,r.answer,r.issue,ev,r.results)
+  });
+  add(d,'p','SUS 原分　'+a.sus.join('　')+'\n改进建议　'+(a.comment||'未填'));csv.push([...values,...a.sus,a.total,a.trust,a.comment]);
+ }
+ const cell=x=>'"'+String(x).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
+ get('export').onclick=()=>US.save('同学试用汇总.csv','\uFEFF'+csv.map(a=>a.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+ const md=['## 5. 可用性测试（待本人核实）','',get('ready').textContent,'','本次导入 '+n+' 份完整问卷。SUS 平均为 '+sum+' 分（0 至 100），信任评分平均为 '+trust+' 分（1 至 7）。信任单独计分。','',...US.tasks.map((x,i)=>(i+1)+'. '+x),'',...[head,head.map(()=>'---'),...stats].map(a=>'| '+a.join(' | ')+' |'),'','时间取自报完成者的中位数。记录包含求助完成。SUS 采用 Brooke（1996）十题的中文教学转述。','','### 观察与改动','','请结合原始记录填写参与者背景、实际卡点、证据、改进决定和复测结果。若尚未复测请明确标注。小样本结果仅描述本轮试用。'].join('\n');
+ get('report').onclick=()=>US.save('README_第五节草稿.md',md,'text/markdown;charset=utf-8');get('summary').hidden=false
+}
+</script></html>

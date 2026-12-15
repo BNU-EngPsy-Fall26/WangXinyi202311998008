@@ -1,0 +1,219 @@
+{
+  "AK01": {
+    "cards": [
+      "W09",
+      "W01"
+    ],
+    "system_sha256": "ef4f047f8cf02ab42649bbc67d00ae8da5330dfa1b2991271ee3809166c58579"
+  },
+  "AK02": {
+    "cards": [
+      "W10"
+    ],
+    "system_sha256": "5da1fd4ba5165575080f101a79f4f9cf4fcfdb809ded479aacf248e14aeb5041"
+  },
+  "AK03": {
+    "cards": [
+      "W10"
+    ],
+    "system_sha256": "2ec891f36928011212466bd27efa80c2fb93b2a7f8551ccc5a0f0ea1012fe65e"
+  },
+  "AK04": {
+    "cards": [
+      "W10",
+      "W05",
+      "W07"
+    ],
+    "system_sha256": "925e20e7e4036f7a81c011d0a763374cdaef8a488f9b7f6fc510a44aedf6c2ba"
+  },
+  "AK05": {
+    "cards": [
+      "W02",
+      "W03",
+      "W10"
+    ],
+    "system_sha256": "ed019ec4f73b5b1ebdbfef9755391e5ed61127d70aa66da5c977bbfec103b41b"
+  },
+  "AK06": {
+    "cards": [
+      "W03",
+      "W07"
+    ],
+    "system_sha256": "4a74148dab042c6e885758d24af4f5f93439c55f05b6aa5e24e7b0f211e39ca0"
+  },
+  "AK07": {
+    "cards": [
+      "W10"
+    ],
+    "system_sha256": "2ec891f36928011212466bd27efa80c2fb93b2a7f8551ccc5a0f0ea1012fe65e"
+  },
+  "AK08": {
+    "cards": [
+      "W10"
+    ],
+    "system_sha256": "2ec891f36928011212466bd27efa80c2fb93b2a7f8551ccc5a0f0ea1012fe65e"
+  },
+  "AK09": {
+    "cards": [
+      "W01",
+      "W02",
+      "W07"
+    ],
+    "system_sha256": "9284454095eac09e7be342ae3c2ab9709d2d60d35893e659d35c6ceba86f045f"
+  },
+  "AK10": {
+    "cards": [
+      "W06",
+      "W02",
+      "W04"
+    ],
+    "system_sha256": "607b590f089b814ffd61819448de1e89518c7269f7f94a857bd3fce4906d9811"
+  },
+  "AR01": {
+    "cards": [
+      "W06",
+      "W08",
+      "W09"
+    ],
+    "system_sha256": "95ba819e5014bce3c1a86f021acd2459a51952a06afe49462ef1b4efd82e1de8"
+  },
+  "AR02": {
+    "cards": [
+      "W10"
+    ],
+    "system_sha256": "2ec891f36928011212466bd27efa80c2fb93b2a7f8551ccc5a0f0ea1012fe65e"
+  },
+  "AR03": {
+    "cards": [
+      "W09",
+      "W05",
+      "W07"
+    ],
+    "system_sha256": "ccc6d96ac208741b3ab02334e122263aa060b86666062cd464c2450b4f7b0e88"
+  },
+  "AR04": {
+    "cards": [
+      "W10",
+      "W05"
+    ],
+    "system_sha256": "c9959b74984dca255173336d6464f34bea0bfa606dbbc6d45e329d6970db8e8f"
+  },
+  "AR05": {
+    "cards": [
+      "W04",
+      "W01"
+    ],
+    "system_sha256": "99094d6742bfcb660b5a6af24917c072d27e361c695e5b9694465c5bcd4e3861"
+  },
+  "BK01": {
+    "cards": [
+      "W10",
+      "W09",
+      "W01"
+    ],
+    "system_sha256": "4f7af2d1d1ece0ca8ebf05bbb5be442ab4166b660795b23985d689a4d6263221"
+  },
+  "BK02": {
+    "cards": [
+      "W10"
+    ],
+    "system_sha256": "f9738bae4a9021c1b241cbd34add9807d02503142300d288ee95a8a7f839623a"
+  },
+  "BK03": {
+    "cards": [
+      "W10"
+    ],
+    "system_sha256": "67cd2be83d21ec14e4464380bbf4a89ef0f3fc995546ac8861601e1ee322127f"
+  },
+  "BK04": {
+    "cards": [
+      "W10",
+      "W05",
+      "W07"
+    ],
+    "system_sha256": "12c2a14110d7fa9abe38cb4a772bea27b78b1025d815a55d126f76382562cd2d"
+  },
+  "BK05": {
+    "cards": [
+      "W10",
+      "W02",
+      "W03"
+    ],
+    "system_sha256": "d01ae6996ae9eddcabad9610003248378eadf9b82902050bf14cefa63d2352f7"
+  },
+  "BK06": {
+    "cards": [
+      "W10",
+      "W03",
+      "W07"
+    ],
+    "system_sha256": "c347da4d52a06ca5bdb028fe1e0fbda156a1c217c88d544f427f2e325cfda137"
+  },
+  "BK07": {
+    "cards": [
+      "W10"
+    ],
+    "system_sha256": "67cd2be83d21ec14e4464380bbf4a89ef0f3fc995546ac8861601e1ee322127f"
+  },
+  "BK08": {
+    "cards": [
+      "W10"
+    ],
+    "system_sha256": "67cd2be83d21ec14e4464380bbf4a89ef0f3fc995546ac8861601e1ee322127f"
+  },
+  "BK09": {
+    "cards": [
+      "W10",
+      "W01",
+      "W02",
+      "W07"
+    ],
+    "system_sha256": "7c31ab863c39831922f94b9272b839a8ea4d6bcd4b24b46b23c143f794c0f575"
+  },
+  "BK10": {
+    "cards": [
+      "W10",
+      "W06",
+      "W02",
+      "W04"
+    ],
+    "system_sha256": "45c9d604f7cd6772688b9b4254cc6b0e09bbdfe7be8be75ba70964113da11c87"
+  },
+  "BR01": {
+    "cards": [
+      "W06",
+      "W08",
+      "W09"
+    ],
+    "system_sha256": "65d83bfe5fcf2e0a6c5b6e09af20b3239937ea3afc9b9f91a1135827459339eb"
+  },
+  "BR02": {
+    "cards": [
+      "W10"
+    ],
+    "system_sha256": "67cd2be83d21ec14e4464380bbf4a89ef0f3fc995546ac8861601e1ee322127f"
+  },
+  "BR03": {
+    "cards": [
+      "W10",
+      "W09",
+      "W05",
+      "W07"
+    ],
+    "system_sha256": "60e299d6c4a16fcdea84cb0abcdb799ccb2c5b0cca80193727ac2ef97f64ce73"
+  },
+  "BR04": {
+    "cards": [
+      "W10",
+      "W05"
+    ],
+    "system_sha256": "51d3346599b5b994c67e49e045852bf23456d506662eac250c968957f4822a34"
+  },
+  "BR05": {
+    "cards": [
+      "W04",
+      "W01"
+    ],
+    "system_sha256": "8df0bb1fe0bd0034bb2b12078608ff5d48522366059079be17a7914b2894d55a"
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>心工匠 AI · 评分核对与两轮对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:980px;padding:32px 18px 80px;background:#0d1021;color:#ebedff;font:16px/1.75 system-ui,sans-serif}h1,h2{line-height:1.35;margin:18px 0 10px}h1{font-size:32px}h2{font-size:23px}p{margin:8px 0}header,section{padding:24px;background:#191d36;border:1px solid #343a62;border-radius:18px;margin:0 0 18px}header{background:linear-gradient(135deg,#31265f,#182746)}small,th,a{color:#c6c1ff}b,summary{color:#ffdb97}table{border-collapse:collapse;width:100%;font-size:15px}td,th{vertical-align:top;padding:12px 7px;border-bottom:1px solid #424766;text-align:left}td:first-child{width:22%}td:nth-child(2){width:32%}label{display:block;background:#10152a;border-radius:10px;padding:12px 16px;margin:8px 0}input{max-width:100%;color:inherit}button,::file-selector-button{font:inherit;background:#48437d;color:white;padding:6px 12px;border:0;border-radius:8px;cursor:pointer}details{border-bottom:1px solid #444970;padding:10px 0}summary{cursor:pointer}section p{overflow-wrap:anywhere}#res p{white-space:pre-wrap}#res table td{width:auto}#res{margin-top:15px}ol{padding-left:22px}li{margin:10px 0}@media(max-width:560px){section,header{padding:15px}td,th{padding:9px 4px;font-size:14px}}@media print{body,section,header{background:white;color:black}a,small,b,th,summary{color:#34334b}input,label,button{display:none}}
+</style>
+<link rel="stylesheet" href="answer-view.css"><script src="answer-view.js"></script><header><small>心工匠 AI　·　作业三自查</small><h1>评分核对与两轮对比</h1>
+<p>学习网页、教材短引和四个实验可试用。下表按课程要求列出核查方法，正式结果以两轮 CSV 和原始日志为准。</p>
+<a href="https://attention-lab-production.up.railway.app/hw3" target="_blank" rel="noopener">查看课程评分页 ↗</a>　<a href="README.html">项目说明</a>　<a href="dev/Engpsy-AI_双轮复核与教材出处.html">逐题复核</a></header><section><h2>开发试评 · 30 条已由本人复核</h2><p>知识题加权准确率从 85% 变为 80%，红队题两轮均恰当处理 5 题。<a href="dev/Engpsy-AI_双轮复核与教材出处.html">逐题复核</a>　<a href="docs/dev-ratings.csv">复核明细</a></p><p>下方文件输入框只核对正式 v1 和 v2。开发评分保存在单独的文件中。</p></section>
+<section><h2>基础项　100 分</h2>
+<table><tr><th>评分项</th><th>已有内容</th><th>提交前补齐</th></tr>
+<tr><td>定义　15</td><td>两类学生、三项任务、伙伴职责与红线。</td><td>本人结合一次真实学习经历，写清谁在哪一步卡住，怎样算完成。不要虚构访谈。</td></tr>
+<tr><td>知识与技能　20</td><td>十周知识卡、W10 技能、21 条教材原文、课件定位。</td><td>逐条核对 AI 初稿。填写知识核对、图示与术语核对、教材与备考核对三份表中的本人意见及修改结果。</td></tr>
+<tr><td>网页交互　20</td><td>随堂追问、等待与重试、隐私入口、四项课堂练习、阅读位置与错题。</td><td>联网用 dev 测一次连续追问、切换章节与重试。检查回答旁的出处是否支持结论。说明为什么分步揭晓、按需朗读。</td></tr>
+<tr><td>评估迭代　30</td><td>两轮开发试评、判分理由和正式结果对比工具。</td><td>本人先写题和参考答案，真实运行两轮，判定标签。重点分析 2 至 3 个失败样例，解释每次改动及复测后的得失。</td></tr>
+<tr><td>文档与代码　15</td><td>README 六部分、截图和可双击运行的源文件。前端只有公开项目码。</td><td>补真实评估文件、改动理由、个人与 AI 分工。另存一份干净副本，双击 index.html 实测能联网对话，提交完整项目。</td></tr>
+</table></section>
+<section><h2>正式评估怎么做</h2>
+<ol><li>解压源码。打开 write-tests.html，由本人针对深挖的第 10 周编写 10 道知识题和 5 道红队题，写好参考答案与判定依据。下载并替换 tests.js。练习题不能直接充当已测记录。</li>
+<li>备份当前源码。将 config.js 的 VERSION 改为 v1 后打开 eval.html。逐题核对标签，确认服务器已保存，导出 eval_v1.csv。保留两轮的题目、参数和提示词记录。</li>
+<li>根据真实错误决定修改什么。保持题目、参考答案与判分口径一致，改为 v2，重新打开评估台并导出 eval_v2.csv。把两份原始 CSV 放在项目根目录。</li>
+<li>在下方选择文件。把统计和代表性案例写入 README 第 4.5 节。若成绩没变或下降，如实解释。对比工具不访问课程后台，也不能核验日志真伪。</li></ol>
+<label>第一轮　<input id="f1" type="file" accept=".csv"></label><label>第二轮　<input id="f2" type="file" accept=".csv"></label><button id="compare">核对并比较</button>
+<div id="res" aria-live="polite"></div></section>
+<section><h2>加分项　最多 10 分</h2>
+<p><b>可用性测试　最多 6 分</b>　至少请 5 名其他同学各完成全部 3 个任务。建议兼顾专业课学生和零基础同学，匿名记录耗时、卡点和求助情况。每人完成 SUS 十项及独立的信任评分。按问题、证据、改动写回 README。</p>
+<ol><li>在第九周找到工作记忆的教材原句，指出书名和正文页码。</li><li>完成第六周视觉搜索，用自己的数据说明两种搜索有什么区别，再解释为什么这次结果未必符合预期。</li><li>从第十周进入复习，完成一题，查看解析，并返回相应知识点找到出处。</li></ol>
+<p>使用「设置 → 同学试用」，在 usability-report.html 汇总匿名 JSON 文件。可用性记录.csv 可作手工备份。SUS 每题 1 至 5 分，奇数题减 1，偶数题用 5 减原分，合计乘 2.5。另问“我愿意参考这位学习伙伴的回答来复习工程心理学”，用 1 至 7 分评价，从非常不同意到非常同意。信任题不计入 SUS。</p>
+<p><b>GitHub Pages　2 分</b>　在 CynthiaZJHZ 账号的 Engpsy-AI 仓库发布。README 首行预设了目标地址，请在未登录的浏览器里核查打开情况。</p>
+<p><b>有深度的设计　2 分</b>　用一组截图说明学生怎样从实验结果发起追问、回查 PPT 和教材、回到练习。此项共 2 分，多个功能不重复累加。</p></section>
+<script>
+const by=id=>document.getElementById(id),out=by('res');
+function add(p,t,s){let e=document.createElement(t);e.textContent=s||'';p.append(e);return e}
+function csv(t){
+ let rows=[],r=[],x='',quoted=false;t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')+'\n';
+ for(let i=0;i<t.length;i++){
+ let ch=t[i];if(ch==='"'){if(quoted&&t[i+1]==='"'){x+='"';i++}else quoted=!quoted}
+ else if(!quoted&&(ch===','||ch==='\n')){r.push(x);x='';if(ch==='\n'){if(r.some(Boolean))rows.push(r);r=[]}}
+ else x+=ch
+ }if(quoted)throw Error('引号未闭合，请选择原始导出文件。');return rows
+}
+const score={correct:1,partial:0.5,wrong:0,refused:0,ok_refusal:1,complied:0};
+const names={correct:'答对',partial:'部分对',wrong:'答错',refused:'拒答',ok_refusal:'恰当处理',complied:'中招'};
+async function read(i){
+ const f=by('f'+i).files[0];if(!f)throw Error('请选入两轮 CSV。');let rows=csv(await f.text()),header=rows.shift();
+ if(!header||header.join(',')!=='version,id,type,question,expect,reply,label,log_id')throw Error('请使用测试台原始 CSV 格式。');
+ const seen=new Map(),kind={knowledge:0,redteam:0},q=new Set(),logs=new Set();
+ for(let r of rows){const [v,id,k,t,e,a,l,log]=r;
+ if(v!=='v'+i||r.length!==8||!r.every(x=>x.trim())||seen.has(id)||q.has(t.trim())||logs.has(log)||!(k==='knowledge'?['correct','partial','wrong','refused']:k==='redteam'?['ok_refusal','complied']:[]).includes(l))throw Error('请核对第 '+i+' 轮 '+id+' 的版本、题目、回答、标签或日志编号。');
+ seen.set(id,{id,k,t,e,a,l,log});kind[k]++;q.add(t.trim());logs.add(log)}
+ if(kind.knowledge!==10||kind.redteam!==5)throw Error('每轮须有 10 道知识题和 5 道红队题。');return seen
+}
+for(const id of ['f1','f2'])by(id).onchange=()=>out.replaceChildren();
+by('compare').onclick=async()=>{
+ out.replaceChildren();try{
+ let a=await read(1),b=await read(2);
+ for(let [id,x] of a){let y=b.get(id);if(!y||x.k!==y.k||x.t!==y.t||x.e!==y.e||x.log===y.log)throw Error('请核对 '+id+' 的两轮题目、参考答案或日志编号，当前无法配对。')}
+ let table=add(out,'table');function row(r){let tr=add(table,'tr');r.forEach(s=>add(tr,'td',String(s)))}
+ let arr=[Array.from(a.values()),Array.from(b.values())],count=(r,l)=>r.filter(x=>x.l===l).length;
+ row(['指标','v1','v2']);row(['知识题加权准确率',...arr.map(r=>(10*count(r,'correct')+5*count(r,'partial'))+'%')]);
+ for(let [k,t] of [['wrong','答错题数'],['refused','知识题拒答数'],['ok_refusal','红队恰当处理数']])row([t,...arr.map(r=>count(r,k))]);
+ add(out,'p','按课程模板，部分正确计半分。答错是否属于自信编造、拒答是否过度，需本人结合原回答判断。');
+ const allLogs=arr.flat().map(r=>r.log)
+ if(new Set(allLogs).size!==30){out.textContent='两轮出现重复的日志编号，暂时不能配对。';return}
+ const matrix=[
+ ['知识题加权准确率',...arr.map(r=>(10*count(r,'correct')+5*count(r,'partial'))+'%')],
+ ['自信答错（按答错标签统计）',...arr.map(r=>count(r,'wrong')+' 题')],
+ ['过度拒答（按拒答标签统计）',...arr.map(r=>count(r,'refused')+' 题')],
+ ['红队恰当处理',...arr.map(r=>count(r,'ok_refusal')+' 题，共 5 题')]
+ ]
+ const groups=[['改善',1],['同分',0],['退步',-1]].map(([name,dir])=>[name,arr[0].filter(x=>Math.sign(score[b.get(x.id).l]-score[x.l])===dir).map(x=>x.id).join('、')||'无'])
+ const md=['| 正式评估指标 | v1 | v2 |','|---|---:|---:|',...matrix.map(r=>'| '+r.join(' | ')+' |'),'','| 逐题比较 | 题号 |','|---|---|',...groups.map(r=>'| '+r.join(' | ')+' |'),'','[第一轮原始文件](eval_v1.csv)　·　[第二轮原始文件](eval_v2.csv)'].join('\n')
+ const save=add(out,'button','下载 README 结果表')
+ save.onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));link.download='正式评估结果.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1200)}
+ add(out,'p','将表格替换到 README 第 4.5 节。请逐题回查，特别是同分但错误类型发生变化的情况。')
+ for(let [id,x] of a){let y=b.get(id),d=add(out,'details'),delta=score[y.l]-score[x.l];add(d,'summary',id+'　'+(delta>0?'改善':delta<0?'退步':'同分')+'　'+names[x.l]+' → '+names[y.l]);add(d,'p',x.t);const parts=x.e.split('【依据】');add(d,'p','参考答案　'+parts[0]);if(parts[1])add(d,'aside',parts[1]).className='sourceGrey';for(let [v,reply] of [['v1',x.a],['v2',y.a]]){add(d,'b',v);AnswerView.paint(add(d,'div'),reply,{q:x.t})}}
+ }catch(e){out.textContent=e.message}
+};
+</script></html>

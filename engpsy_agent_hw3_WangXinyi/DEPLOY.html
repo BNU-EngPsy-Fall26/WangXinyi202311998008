@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>发布与验收</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#202741;font:16px/1.86 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#f4f5fa;overflow-wrap:anywhere}main{max-width:1180px;margin:22px auto 90px;padding:0 22px}header{background:linear-gradient(120deg,#0f1835,#362554);color:white;padding:32px clamp(18px,4vw,48px);border-radius:20px}header span{color:#d2cdff;font-size:14px;letter-spacing:2px}header p{margin:5px 0 20px}h1{font:700 clamp(28px,4vw,44px)/1.5 "Songti SC",serif;margin:8px 0}h2{line-height:1.45;color:#20234c;margin:0 0 18px}h3{margin-top:26px;color:#523a80;line-height:1.6}article{margin:20px 0;background:white;border:1px solid #e2e4ee;border-radius:16px;padding:clamp(16px,4vw,42px)}p{margin:8px 0 14px}a{color:#503b92;text-underline-offset:4px}strong{color:#302660}nav{display:flex;gap:9px;flex-wrap:wrap}header a,button{color:white;background:#ffffff15;font:inherit;border:1px solid #ffffff52;padding:5px 12px;border-radius:9px;text-decoration:none;cursor:pointer}header a:hover,button:hover{background:#ffffff30}.toc{margin:16px 0}.toc a{color:#413571;background:white;border:1px solid #dfdef0;font-size:14px;padding:6px 13px;border-radius:9px;text-decoration:none}img{width:100%;height:auto}table{font-size:15px;width:100%;border-collapse:collapse;margin:14px 0 20px}th,td{border:1px solid #dcddec;text-align:left;padding:10px 12px;vertical-align:top}th{background:#edeef9;color:#393469}tr:nth-child(even) td{background:#f8f9fe}td p{margin:0}pre{white-space:pre-wrap;background:#f3f4fa;padding:18px;border-radius:8px}code{background:#f3f4fb;padding:1px 3px;font-size:.94em}blockquote{margin:12px 0;border-left:3px solid #655998;padding-left:17px}#up{position:fixed;right:16px;bottom:14px;background:#302653;color:white;padding:6px 16px;border-radius:22px;text-decoration:none}.scroll{overflow:auto}h2,h3,h4{scroll-margin-top:20px}
+@media(max-width:660px){main{padding:0 9px}table{min-width:590px}article{margin:10px 0}body{font-size:15px}}
+@media print{@page{size:A4;margin:16mm 15mm}body{background:white;color:black;font-size:10.3pt;line-height:1.53}header,article,main{background:white;color:black;border:none;padding:0;margin:0}nav,#up,button,header span{display:none}article{margin-bottom:22pt}h2,h3,h4{break-after:avoid}h2{font-size:16pt}table{font-size:9pt;min-width:0}tr,img{break-inside:avoid}td,th{padding:5px}a{color:#13142e;text-decoration:none}.scroll{overflow:visible}thead{display:table-header-group}pre{font-size:8pt}}
+</style></head><body><main id="top"><header><span>心工匠 AI　·　工程心理学</span><h1>发布与验收</h1><p>仅上传公开部署版的文件。</p><nav><a href="README.html">项目说明</a><a href="index.html">打开课堂</a><button onclick="window.print()">打印</button></nav></header><p>课程仓库已有作业一和作业二时，请将公开仓库版解压后的整个 engpsy_agent_hw3_WangXinyi 文件夹拖入仓库。以下步骤适用于单独发布心工匠 AI 的个人站点。</p><nav class="toc"><a href="#part1">已经建成 -AI 的仓库怎样改名</a><a href="#part2">一、第一次上传</a><a href="#part3">二、发布之后逐项检查</a><a href="#part4">三、遇到问题怎么查</a></nav><article><blockquote>
+<p><strong>请使用独立的 GitHub 部署版。此作业包内含问卷和原始日志，不可整包上传公开仓库。</strong></p>
+</blockquote>
+<p><a href="README.md">回到项目说明</a>　·　<a href="https://github.com/new">新建 GitHub 仓库</a>　·　<a href="https://github.com/CynthiaZJHZ/Engpsy-AI/settings/pages">发布设置</a></p>
+</article><article id="part1"><h2 id="已经建成--ai-的仓库怎样改名">已经建成 -AI 的仓库怎样改名</h2>
+<p>用 CynthiaZJHZ 登录后进入<a href="https://github.com/CynthiaZJHZ/-AI/settings">原仓库设置</a>，在 General 顶部找到 Repository name，改为 <code>Engpsy-AI</code>，点 Rename。如果已经改好名字，先解压公开包，再从下面第 4 步开始。改名不需要先删库。已发布的项目站点要改用新的 Pages 网址。</p>
+</article><article id="part2"><h2 id="一第一次上传">一、第一次上传</h2>
+<p>使用 <strong>engpsy_agent_hw3_WangXinyi_公开仓库版.zip</strong>。教师核查包另含原始问卷和个人作答，请通过课程指定的非公开渠道交给老师。</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th>操作</th>
+<th>做完后看哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1　解压</td>
+<td>在 Mac 的“访达”里双击公开部署包，打开解压出的 <code>engpsy_agent_hw3_WangXinyi</code> 文件夹</td>
+<td>同一层能看到 <code>index.html</code>、<code>config.js</code> 和 <code>audio</code> 文件夹。双击 <code>index.html</code> 可以先看课堂</td>
+</tr>
+<tr class="even">
+<td>2　选账号</td>
+<td>登录 GitHub，点击右上角的 <strong>＋ → New repository</strong>。在 <strong>Owner</strong> 选个人账号 <strong>CynthiaZJHZ</strong></td>
+<td>如果已有同名项目，先核对仓库内容。确认是心工匠后直接走第 4 步，不用删除重建</td>
+</tr>
+<tr class="odd">
+<td>3　建仓库</td>
+<td><strong>Repository name</strong> 填 <code>Engpsy-AI</code>，选择 <strong>Public</strong>，关闭 <strong>Add README</strong>，点击 <strong>Create repository</strong></td>
+<td>地址应为 <a href="https://github.com/CynthiaZJHZ/Engpsy-AI">github.com/CynthiaZJHZ/Engpsy-AI</a>，不要传到原来的课程作业仓库</td>
+</tr>
+<tr class="even">
+<td>4　上传</td>
+<td>空仓库点击 <strong>uploading an existing file</strong>。已有仓库选 <strong>Add file → Upload files</strong>。在访达中进入 <code>engpsy_agent_hw3_WangXinyi</code>，按 <strong>⌘ A</strong>，把选中的全部文件和子文件夹一起拖进网页</td>
+<td>传文件夹里面的内容，保留子目录。不要拖 ZIP 或最外层的 <code>Engpsy-AI</code>。首页文件和 README 必须与 audio 等文件夹在同一层</td>
+</tr>
+<tr class="odd">
+<td>5　提交</td>
+<td>等文件列表载入，填写提交说明“加入心工匠 AI 课堂和匿名试用”，点 <strong>Commit changes</strong>，如有分支选项则提交到 <code>main</code></td>
+<td>打开 <strong>Code</strong>，根目录能直接看到 <code>index.html</code> 和 README，并有 <code>audio</code>、<code>fonts</code>、<code>vendor</code>、<code>docs</code>、<code>skills</code></td>
+</tr>
+<tr class="even">
+<td>6　启用 Pages</td>
+<td>仓库内点击 <strong>Settings → Pages</strong>。在 <strong>Build and deployment</strong> 把 <strong>Source</strong> 设为 <strong>Deploy from a branch</strong></td>
+<td>在 <strong>Branch</strong> 选择 <code>main</code>，右边选 <code>/(root)</code>，点击 <strong>Save</strong>。若主分支实际名称不同，选刚才提交的分支</td>
+</tr>
+<tr class="odd">
+<td>7　查看网址</td>
+<td>打开 <strong>Actions</strong>，等待 Pages 的部署任务出现绿色对勾。回到 <strong>Settings → Pages</strong>，点 <strong>Visit site</strong></td>
+<td>用无痕窗口打开下表前两个地址。若 GitHub 给出的地址不同，以它为准，并更新 README 首行</td>
+</tr>
+<tr class="even">
+<td>8　验证交付</td>
+<td>在仓库点 <strong>Code → Download ZIP</strong>，解压后双击 <code>index.html</code></td>
+<td>再试一次页面切换、朗读和连续追问，确认助教拿到的文件也能运行</td>
+</tr>
+</tbody>
+</table>
+</div><p>上传后确认仓库中没有 dev 或 evidence 文件夹。如果仓库里已有旧文件，网页上传同名文件不会替你清理其他内容。</p>
+</article><article id="part3"><h2 id="二发布之后逐项检查">二、发布之后逐项检查</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>用途</th>
+<th>地址</th>
+<th>检查方法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>交作业的网页</td>
+<td>[<a href="https://cynthiazjhz.github.io/Engpsy-AI/](https://cynthiazjhz.github.io/Engpsy-AI/)">https://cynthiazjhz.github.io/Engpsy-AI/](https://cynthiazjhz.github.io/Engpsy-AI/)</a></td>
+<td>依次切换随堂学习、教材大纲、考前复习，确认第九周能查看教材出处</td>
+</tr>
+<tr class="even">
+<td>给同学试用</td>
+<td><a href="https://cynthiazjhz.github.io/Engpsy-AI/#study">试用入口</a></td>
+<td>打开后先要求输入匿名编号。试用过程暂停模型问答，结束时由同学下载 JSON</td>
+</tr>
+<tr class="odd">
+<td>单文件电子问卷</td>
+<td><a href="https://cynthiazjhz.github.io/Engpsy-AI/survey.html">独立试用页</a></td>
+<td>无法访问 Pages 时，可单独发送解压后的 <code>survey.html</code>，同学保存到电脑再用浏览器打开</td>
+</tr>
+<tr class="even">
+<td>组织者汇总</td>
+<td><a href="https://cynthiazjhz.github.io/Engpsy-AI/usability-report.html">问卷汇总</a></td>
+<td>用浏览器选择同一界面版本的文件，核对作答和页面事件。个人问卷留在本机，无需提交到公开仓库</td>
+</tr>
+<tr class="odd">
+<td>课程模型测评</td>
+<td><a href="https://cynthiazjhz.github.io/Engpsy-AI/eval.html">测试台</a></td>
+<td>正式运行前先完成题目与参考答案，确认页面版本。两轮记录在本机用 <a href="audit.html">对比页</a> 检查</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="核对课程模型">核对课程模型</h3>
+<p>日常版本为 <code>dev</code>。从课堂右上角进入 <strong>设置 → 课程问答 · DeepSeek → 检查连接</strong>。这一步会发出一次独立请求，消耗课程额度。收到回复后，回到第六周提问“帮我回顾第九周”，再追问“换一个心算的例子呢”。确认回复能接上上一轮，并核对第九周出处。可以在<a href="https://attention-lab-production.up.railway.app/hw3">课程项目页</a>查看用量与日志。</p>
+<p>网页只保留六位公开项目码，DeepSeek 密钥由课程后台管理。下载密钥、原始日志、学号截图和个人作答都不要上传。其他人使用公开项目码也会消耗项目额度。</p>
+</article><article id="part4"><h2 id="三遇到问题怎么查">三、遇到问题怎么查</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>先检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>首页只显示项目说明或 404</td>
+<td>看 <strong>Code</strong> 首页有没有 <code>index.html</code>，文件名是否小写，Pages 是否选对分支和根目录。检查地址末尾的 <code>/Engpsy-AI/</code></td>
+</tr>
+<tr class="even">
+<td>样式、角色或声音缺失</td>
+<td>核对五个子文件夹是否保留原目录。特别检查音频、字体、检索脚本。文件名大小写应与源码一致</td>
+</tr>
+<tr class="odd">
+<td>能做实验但找不到聊天框</td>
+<td>看网址是否以 <code>#study</code> 或 <code>survey.html</code> 结尾。回到普通课堂再试</td>
+</tr>
+<tr class="even">
+<td>问答提示超时、额度不足或项目码错误</td>
+<td>按返回信息核对网络、项目状态和额度。请勿在前端填写私人 API Key</td>
+</tr>
+<tr class="odd">
+<td>修改后仍看到旧界面</td>
+<td>等本次提交的部署完成，再用 <strong>⌘ Shift R</strong> 刷新，或重新开一个无痕窗口</td>
+</tr>
+<tr class="even">
+<td>试用汇总提示不同版本</td>
+<td>旧记录和加入比较提示后的记录分开导入。一个人的重复文件只保留一次，不合并不同条件的分数</td>
+</tr>
+</tbody>
+</table>
+</div><p>后续更新时进入原仓库，将变更文件放回原路径并提交。只改 README 时可以点开文件，再点铅笔编辑。Pages 会按已选分支重新发布。若改了试用流程，需要同步更新独立电子问卷，以免两种入口行为不同。</p>
+<p><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">GitHub 官方上传说明</a>　·　<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">选择 Pages 发布来源</a>　·　<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">创建 Pages 站点</a></p>
+</article></main><a href="#top" id="up">返回顶部 ↑</a></body></html>
