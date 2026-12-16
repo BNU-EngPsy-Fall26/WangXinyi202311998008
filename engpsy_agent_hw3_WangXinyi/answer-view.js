@@ -40,16 +40,25 @@ function guide(q){
 function append(el,tag,txt,cl){
  const n=document.createElement(tag);n.textContent=txt;if(cl)n.className=cl;el.append(n);return n
 }
+function courseLabel(i,q,body){
+ if(!/^W/.test(i)||typeof courseTopics!=='function')return codes[i]
+ const c=window.COURSE?.find(x=>x.id===i)
+ const matches=courseTopics(c,q)
+ // 只标出问题和回答同时涉及的专题，否则保留周次，不猜页码。
+ const mentioned=courseTopics(c,body)
+ const refs=matches.filter(t=>mentioned.includes(t)).map(t=>t.ref)
+ return refs.length?[...new Set(refs)].join('、'):codes[i]
+}
 function paint(el,raw,{id,q='',allowed=null}={}){
  const {body,ids}=split(raw),sel=ids.filter(i=>codes[i]&&(!allowed||allowed.has(i)))
  el.replaceChildren();const list=lines(body)
  const ul=append(el,list.length>1?'ol':'div','','pointList')
  for(const item of list)append(ul,list.length>1?'li':'span',item)
  let key=id||guide(q)
- if(!id&&!sel.some(i=>['W10','B10','B11','T10','T14','W04','B02'].includes(i)))key=null
+ if(!id&&!sel.some(i=>['W10','B10','B11','T10','T14'].includes(i)))key=null
  if(sel.length||sources[key]){
   const ref=append(el,'aside','','sourceGrey')
-  if(sel.length)append(ref,'div','回答标注　'+sel.map(i=>codes[i]).join('　·　'))
+  if(sel.length)append(ref,'div','回答标注　'+sel.map(i=>courseLabel(i,q,body)).join('　·　'))
   if(sources[key]){
    append(ref,'div','本题回查　'+sources[key][0])
    for(const info of sources[key].slice(1))append(ref,'div',info)
